@@ -1,0 +1,277 @@
+/* =========================================================
+   Genossenschaft Wasserversorgung Dorf Entlebuch – Redesign
+   Keine externen Abhängigkeiten (keine Google Fonts, kein JS)
+   ========================================================= */
+
+:root {
+  --navy: #112f6d;      /* aus Original: Linkfarbe / Logo-Schrift */
+  --blue: #2658bf;      /* aus Original: Titelfarbe */
+  --sky: #b8cfdf;       /* aus Original: Hintergrund Startseite */
+  --sky-soft: #e8f0f7;
+  --bg: #f6f9fc;
+  --surface: #ffffff;
+  --ink: #18253d;
+  --muted: #55657e;
+  --line: #dbe5ef;
+  --alert: #b42318;
+  --alert-soft: #fdf1ef;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(17, 47, 109, .06), 0 6px 20px rgba(17, 47, 109, .06);
+  --wrap: 1040px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--blue); text-underline-offset: 3px; }
+a:hover { color: var(--navy); }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--navy); color: #fff; padding: 8px 14px; border-radius: 8px; z-index: 10;
+}
+.skip:focus { left: 8px; }
+
+/* ---------- Header ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky; top: 0; z-index: 5;
+}
+.site-header .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; min-height: 72px; flex-wrap: wrap;
+}
+.brand {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none; color: var(--navy);
+  font-weight: 600; line-height: 1.15; font-size: 17px;
+}
+.brand svg { flex: none; }
+.brand small { display: block; font-weight: 400; color: var(--muted); font-size: 14px; }
+
+.nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav a {
+  text-decoration: none; color: var(--navy);
+  padding: 8px 14px; border-radius: 999px; font-size: 15px; font-weight: 500;
+}
+.nav a:hover { background: var(--sky-soft); }
+.nav a[aria-current="page"] { background: var(--navy); color: #fff; }
+
+/* ---------- Seitenkopf ---------- */
+.page-hero {
+  position: relative; overflow: hidden;
+  background: linear-gradient(90deg, var(--bg) 0%, var(--sky-soft) 100%);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0;
+  width: min(42%, 480px);
+  background:
+    linear-gradient(90deg, var(--sky-soft) 0%, rgba(232, 240, 247, 0) 45%),
+    url("../img/hero-drop.jpg") center 70% / cover no-repeat;
+}
+.page-hero .wrap { position: relative; z-index: 1; padding-top: 56px; padding-bottom: 56px; }
+.eyebrow {
+  margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--blue); font-weight: 600;
+}
+h1 {
+  margin: 0; color: var(--navy);
+  font-size: clamp(28px, 4.5vw, 42px); line-height: 1.15; letter-spacing: -.01em;
+  max-width: 18ch;
+}
+h2 {
+  margin: 0 0 14px; color: var(--navy);
+  font-size: 22px; line-height: 1.25;
+}
+
+/* ---------- Inhalt ---------- */
+.content { padding-top: 40px; padding-bottom: 64px; display: grid; gap: 24px; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px;
+}
+.card p { margin: 0 0 14px; max-width: 70ch; }
+.card p:last-child { margin-bottom: 0; }
+
+.grid-2 { display: grid; gap: 24px; grid-template-columns: 1.4fr 1fr; align-items: start; }
+
+.highlight { color: var(--navy); font-weight: 600; white-space: nowrap; }
+
+/* Dokument-Links */
+.docs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.doc {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px;
+  text-decoration: none; color: var(--ink); background: var(--surface);
+  transition: border-color .15s, background .15s;
+}
+.doc:hover { border-color: var(--blue); background: var(--sky-soft); color: var(--ink); }
+.doc .type {
+  flex: none; width: 44px; height: 44px; border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  background: var(--sky-soft); color: var(--navy);
+}
+.doc .label { font-weight: 500; line-height: 1.35; }
+.doc .arrow { margin-left: auto; color: var(--blue); flex: none; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--navy); color: #fff; text-decoration: none;
+  padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 15px;
+}
+.btn:hover { background: var(--blue); color: #fff; }
+
+.note {
+  background: var(--sky-soft); border-radius: 10px; padding: 14px 16px;
+  font-size: 15px;
+}
+
+/* ---------- Kontakt ---------- */
+.alert {
+  background: var(--alert-soft);
+  border: 1px solid #f3c5bf;
+  border-left: 6px solid var(--alert);
+}
+.alert h2 { color: var(--alert); display: flex; align-items: center; gap: 10px; }
+.hotlines { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.hotline {
+  display: block; text-decoration: none; color: var(--ink);
+  background: var(--surface); border: 1px solid #f3c5bf; border-radius: 10px; padding: 14px 16px;
+}
+.hotline:hover { border-color: var(--alert); color: var(--ink); }
+.hotline span { display: block; font-size: 14px; color: var(--muted); }
+.hotline strong { display: block; font-size: 21px; color: var(--alert); letter-spacing: .01em; }
+
+.people { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.person {
+  border: 1px solid var(--line); border-radius: 12px; padding: 20px;
+  background: var(--surface);
+}
+.person .role {
+  margin: 0 0 2px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--blue); font-weight: 600;
+}
+.person .name { margin: 0 0 10px; font-size: 19px; font-weight: 600; color: var(--navy); }
+.person address { font-style: normal; color: var(--muted); margin-bottom: 10px; }
+.person ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.person li { overflow-wrap: anywhere; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--navy); color: #c9d6ea; font-size: 14px;
+}
+.site-footer .wrap {
+  padding-top: 22px; padding-bottom: 22px;
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+
+/* ---------- Eingangsseite (index.html) ---------- */
+.splash {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 32px;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse at 20% 0%, #dfe9f3 0%, rgba(223, 233, 243, 0) 60%),
+    linear-gradient(180deg, var(--sky) 0%, #a9c3d8 100%);
+}
+.splash-card {
+  position: relative; overflow: hidden;
+  width: 100%; max-width: 960px; min-height: 440px;
+  display: flex; align-items: center;
+  border-radius: 24px;
+  /* nimmt den hellen-zu-blauen Verlauf des Originalfotos auf */
+  background: linear-gradient(100deg, #f5f8fc 0%, #e3ebf4 42%, #9fbbdb 62%, #5f8cbd 100%);
+  box-shadow: 0 30px 70px rgba(17, 47, 109, .28), 0 2px 6px rgba(17, 47, 109, .12);
+}
+.splash-visual {
+  position: absolute; top: 0; right: 0; bottom: 0;
+  width: 46%;
+  background: url("../img/hero-drop.jpg") center 60% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+          mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+}
+.splash-text {
+  position: relative; z-index: 1;
+  padding: 56px 0 56px 64px; max-width: 60%;
+}
+.splash-title {
+  margin: 0 0 28px;
+  color: var(--navy);
+  font-size: clamp(32px, 5vw, 54px); font-weight: 650; line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.splash-title span { display: block; color: var(--blue); font-weight: 500; }
+.splash .btn { font-size: 18px; padding: 14px 26px; }
+.splash footer { text-align: center; font-size: 14px; color: var(--navy); opacity: .8; }
+
+@media (max-width: 760px) {
+  .splash-card { flex-direction: column; align-items: stretch; min-height: 0; }
+  .splash-visual {
+    /* Element = exakte Bildgrösse (340×357), Tropfen (~20 % der Bildbreite) horizontal mittig */
+    position: relative; flex: none;
+    width: 267px; height: 280px;
+    margin-left: calc(50% - 53px);
+    background-size: 100% 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 60%, transparent 100%);
+    -webkit-mask-composite: source-in;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 22%), linear-gradient(180deg, #000 60%, transparent 100%);
+            mask-composite: intersect;
+  }
+  .splash-card { background: linear-gradient(180deg, #4f7aae 0%, #8badd2 30%, #e3ebf4 58%, #f5f8fc 100%); }
+  .splash-text { max-width: none; padding: 8px 24px 32px; text-align: center; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .page-hero::after { width: 38%; opacity: .7; }
+  .page-hero .wrap { padding-top: 36px; padding-bottom: 36px; }
+  .card { padding: 20px; }
+  .site-header { position: static; }
+  .site-header .wrap { padding-top: 12px; padding-bottom: 12px; }
+  .nav { width: 100%; }
+  .nav a { flex: 1; text-align: center; padding: 8px 6px; }
+}
+
+@media print {
+  .site-header, .site-footer, .skip { display: none; }
+  .page-hero { background: none; }
+  .card { box-shadow: none; }
+}

@@ -1,0 +1,5 @@
+# Inhalte im content-Ordner nicht versionieren
+content/
+
+# macOS
+.DS_Store
